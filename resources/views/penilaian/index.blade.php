@@ -1,0 +1,108 @@
+@extends('layouts.adminlte')
+
+@section('title', 'Penilaian Siswa')
+
+@section('content')
+<div class="container pt-4">
+    {{-- Header & Tombol Tambah (admin & guru) --}}
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h3 class="m-0">Penilaian Siswa</h3>
+        @if(auth()->user()->role === 'admin' || auth()->user()->role === 'guru')
+            <a href="{{ route('penilaian.create') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Tambah Penilaian
+            </a>
+        @endif
+    </div>
+
+    {{-- Alert Sukses --}}
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    {{-- Tabel --}}
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive p-0 px-4 py-3">
+            <table id="tablePenilaian" class="table table-bordered table-striped mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th style="width: 5%">#</th>
+                        @if(auth()->user()->role !== 'siswa')
+                            <th>Nama Siswa</th>
+                        @endif
+                        <th>Pembimbing</th>
+                        <th>Nilai</th>
+                        <th>Catatan</th>
+                        @if(auth()->user()->role !== 'siswa')
+                            <th style="width: 20%">Aksi</th>
+                        @endif
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($penilaian as $item)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+
+                            @if(auth()->user()->role !== 'siswa')
+                                <td>{{ $item->siswa->user->name ?? '-' }}</td>
+                            @endif
+
+                            <td>{{ $item->pembimbing }}</td>
+                            <td>{{ $item->nilai }}</td>
+                            <td>{{ $item->catatan }}</td>
+
+                            @if(auth()->user()->role !== 'siswa')
+                                <td class="text-center">
+                                    <div class="d-flex flex-wrap justify-content-center align-items-center">
+                                        {{-- Tombol Edit untuk admin dan guru --}}
+                                        @if(auth()->user()->role === 'admin' || auth()->user()->role === 'guru')
+                                            <a href="{{ route('penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm mr-2 mb-1">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                        @endif
+
+                                        {{-- Tombol Hapus hanya untuk admin --}}
+                                        @if(auth()->user()->role === 'admin')
+                                            <form action="{{ route('penilaian.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus data ini?')">
+                                                @csrf @method('DELETE')
+                                                <button class="btn btn-danger btn-sm mb-1">
+                                                    <i class="fas fa-trash"></i> Hapus
+                                                </button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                </td>
+                            @endif
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="{{ auth()->user()->role !== 'siswa' ? 6 : 4 }}" class="text-center text-muted">
+                                Tidak ada data penilaian.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    $(function () {
+        $('#tablePenilaian').DataTable({
+            responsive: true,
+            autoWidth: false,
+            order: [[{{ auth()->user()->role !== 'siswa' ? 1 : 0 }}, 'asc']],
+            language: {
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data per halaman",
+                zeroRecords: "Data tidak ditemukan",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                infoEmpty: "Data kosong",
+                infoFiltered: "(disaring dari _MAX_ total data)"
+            }
+        });
+    });
+</script>
+@endpush
