@@ -2,20 +2,56 @@
 
 @section('title', 'Edit Penilaian')
 
+@push('styles')
+<style>
+    .card-custom {
+        background-color: #e0f8f5;
+        border: 1px solid #b3e0d9;
+    }
+
+    .card-custom .card-header {
+        background-color: #2dc1ac;
+        color: white;
+    }
+
+    .form-control:focus {
+        border-color: #2dc1ac;
+        box-shadow: 0 0 0 0.1rem rgba(45, 193, 172, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #2dc1ac;
+        border-color: #2dc1ac;
+    }
+
+    .btn-primary:hover {
+        background-color: #26a493;
+        border-color: #26a493;
+    }
+
+    label {
+        font-weight: 600;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container">
-    <div class="card border border-warning shadow-sm">
-        <div class="card-header bg-warning text-white">
-            <h5 class="card-title mb-0">Form Edit Penilaian</h5>
+    <div class="card card-custom shadow-sm">
+        <div class="card-header">
+            <h5 class="card-title mb-0">
+                <i class="fas fa-edit me-1"></i> Form Edit Penilaian
+            </h5>
         </div>
         <div class="card-body">
-            @php
-                $prefix = auth()->user()->role === 'admin' ? '' : 'guru.';
-            @endphp
+            @if(auth()->user()->role === 'guru')
+    <form action="{{ route('guru.penilaian.update', $penilaian->id) }}" method="POST">
+@else
+    <form action="{{ route('penilaian.update', $penilaian->id) }}" method="POST">
+@endif
+    @csrf
+    @method('PUT')
 
-            <form action="{{ route($prefix.'penilaian.update', $penilaian->id) }}" method="POST">
-                @csrf
-                @method('PUT')
 
                 {{-- Nama Siswa --}}
                 <div class="form-group mb-3">
@@ -31,10 +67,10 @@
 
                 {{-- Pembimbing --}}
                 <div class="form-group mb-3">
-                    <label for="pembimbing_id">Pembimbing (Guru)</label>
-                    <select name="pembimbing_id" class="form-control" required>
+                    <label for="pembimbing">Pembimbing (Guru)</label>
+                    <select name="pembimbing" class="form-control" required>
                         @foreach($guru as $g)
-                            <option value="{{ $g->id }}" {{ $penilaian->pembimbing_id == $g->id ? 'selected' : '' }}>
+                            <option value="{{ $g->id }}" {{ $penilaian->pembimbing == $g->id ? 'selected' : '' }}>
                                 {{ $g->name }}
                             </option>
                         @endforeach
@@ -54,8 +90,12 @@
                 </div>
 
                 {{-- Tombol --}}
-                <button type="submit" class="btn btn-warning">Update</button>
-                <a href="{{ route($prefix.'penilaian.index') }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i> Update
+                </button>
+                <a href="{{ route('penilaian.index') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Batal
+                </a>
             </form>
         </div>
     </div>

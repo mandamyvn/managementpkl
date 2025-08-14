@@ -2,17 +2,53 @@
 
 @section('title', 'Edit Penempatan')
 
+@push('styles')
+<style>
+    .card-custom {
+        background-color: #e0f8f5;
+        border: 1px solid #b3e0d9;
+    }
+
+    .card-custom .card-header {
+        background-color: #2dc1ac;
+        color: white;
+    }
+
+    .form-control:focus {
+        border-color: #2dc1ac;
+        box-shadow: 0 0 0 0.1rem rgba(45, 193, 172, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #2dc1ac;
+        border-color: #2dc1ac;
+    }
+
+    .btn-primary:hover {
+        background-color: #26a493;
+        border-color: #26a493;
+    }
+
+    label {
+        font-weight: 600;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container">
-    <div class="card border border-warning shadow-sm">
-        <div class="card-header bg-warning text-white">
-            <h5 class="card-title mb-0">Form Edit Penempatan</h5>
+    <div class="card card-custom shadow-sm">
+        <div class="card-header">
+            <h5 class="card-title mb-0">
+                <i class="fas fa-map-marker-alt me-1"></i> Form Edit Penempatan
+            </h5>
         </div>
         <div class="card-body">
             <form action="{{ auth()->user()->role === 'guru' 
                 ? route('guru.penempatan.update', $penempatan->id) 
                 : route('penempatan.update', $penempatan->id) }}" method="POST">
-                @csrf @method('PUT')
+                @csrf
+                @method('PUT')
 
                 <div class="form-group mb-3">
                     <label for="siswa_id">Nama Siswa</label>
@@ -46,10 +82,14 @@
                     <input type="date" name="tgl_selesai" class="form-control" value="{{ $penempatan->tgl_selesai }}" required>
                 </div>
 
-                <button type="submit" class="btn btn-warning">Update</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i> Update
+                </button>
                 <a href="{{ auth()->user()->role === 'guru' 
                     ? route('guru.penempatan.index') 
-                    : route('penempatan.index') }}" class="btn btn-secondary">Batal</a>
+                    : route('penempatan.index') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Batal
+                </a>
             </form>
         </div>
     </div>

@@ -2,19 +2,42 @@
 
 @section('title', 'Manajemen User')
 
+@push('styles')
+<style>
+    /* Alert custom warna hijau toska */
+    .alert-tosca {
+        background-color: #2dc1ac;
+        color: white;
+        border-color: #26a493;
+    }
+    .alert-tosca .close {
+        color: white;
+        opacity: 0.8;
+    }
+    .alert-tosca .close:hover {
+        opacity: 1;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container pt-4">
     {{-- Header & Tombol Tambah --}}
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h3 class="m-0">Manajemen User</h3>
         <a href="{{ route('users.create') }}" class="btn btn-primary">
-            <i class="fas fa-user-plus" style=""></i> Tambah User
+            <i class="fas fa-user-plus"></i> Tambah User
         </a>
     </div>
 
-    {{-- Notifikasi sukses --}}
+    {{-- Notifikasi sukses & hapus --}}
     @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+        <div class="alert alert-tosca alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-1"></i> {{ session('success') }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
     @endif
 
     {{-- Tabel --}}
@@ -42,12 +65,14 @@
                                     <a href="{{ route('users.edit', $user->id) }}" class="btn btn-warning btn-sm mr-2 mb-1">
                                         <i class="fas fa-edit"></i> Edit
                                     </a>
-                                    <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Hapus user ini?')">
-                                        @csrf @method('DELETE')
-                                        <button class="btn btn-danger btn-sm mb-1">
-                                            <i class="fas fa-trash"></i> Hapus
-                                        </button>
-                                    </form>
+                                    <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="d-inline form-delete">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="btn btn-danger btn-sm">
+        <i class="fas fa-trash"></i> Hapus
+    </button>
+</form>
+
                                 </div>
                             </td>
                         </tr>

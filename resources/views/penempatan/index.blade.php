@@ -56,12 +56,13 @@
 
                                     {{-- Tombol Hapus hanya untuk admin --}}
                                     @if(auth()->user()->role === 'admin')
-                                        <form action="{{ route('penempatan.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus data ini?')">
-                                            @csrf @method('DELETE')
-                                            <button class="btn btn-danger btn-sm mb-1">
-                                                <i class="fas fa-trash"></i> Hapus
-                                            </button>
-                                        </form>
+                                        <form action="{{ route('penempatan.destroy', $item->id) }}" method="POST" class="d-inline form-delete">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="btn btn-danger btn-sm">
+        <i class="fas fa-trash"></i> Hapus
+    </button>
+</form>
                                     @endif
                                 </div>
                             </td>

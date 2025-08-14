@@ -4,19 +4,26 @@
 
 @section('content')
 <div class="container pt-4">
-    {{-- Header & Tombol Tambah (admin & guru) --}}
+    {{-- Header & Tombol Tambah --}}
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h3 class="m-0">Penilaian Siswa</h3>
-        @if(auth()->user()->role === 'admin' || auth()->user()->role === 'guru')
-            <a href="{{ route('penilaian.create') }}" class="btn btn-primary">
-                <i class="fas fa-plus"></i> Tambah Penilaian
-            </a>
-        @endif
+       @if(auth()->user()->role === 'guru')
+    <a href="{{ route('guru.penilaian.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Tambah Penilaian
+    </a>
+@elseif(auth()->user()->role === 'admin')
+    <a href="{{ route('penilaian.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Tambah Penilaian
+    </a>
+@endif
+
     </div>
 
     {{-- Alert Sukses --}}
     @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+        <div class="alert alert-success mb-3">
+            {{ session('success') }}
+        </div>
     @endif
 
     {{-- Tabel --}}
@@ -46,28 +53,33 @@
                                 <td>{{ $item->siswa->user->name ?? '-' }}</td>
                             @endif
 
-                            <td>{{ $item->pembimbing }}</td>
-                            <td>{{ $item->nilai }}</td>
-                            <td>{{ $item->catatan }}</td>
+                            <td>{{ $item->pembimbing ?? '-' }}</td>
+                            <td>{{ $item->nilai ?? '-' }}</td>
+                            <td>{{ $item->catatan ?? '-' }}</td>
 
                             @if(auth()->user()->role !== 'siswa')
                                 <td class="text-center">
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center">
-                                        {{-- Tombol Edit untuk admin dan guru --}}
-                                        @if(auth()->user()->role === 'admin' || auth()->user()->role === 'guru')
-                                            <a href="{{ route('penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm mr-2 mb-1">
+                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-1">
+                                        {{-- Edit --}}
+                                        @if(auth()->user()->role === 'guru')
+                                            <a href="{{ route('guru.penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                        @elseif(auth()->user()->role === 'admin')
+                                            <a href="{{ route('penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm">
                                                 <i class="fas fa-edit"></i> Edit
                                             </a>
                                         @endif
 
-                                        {{-- Tombol Hapus hanya untuk admin --}}
+                                        {{-- Hapus hanya untuk admin --}}
                                         @if(auth()->user()->role === 'admin')
-                                            <form action="{{ route('penilaian.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus data ini?')">
-                                                @csrf @method('DELETE')
-                                                <button class="btn btn-danger btn-sm mb-1">
-                                                    <i class="fas fa-trash"></i> Hapus
-                                                </button>
-                                            </form>
+                                            <form action="{{ route('penilaian.destroy', $item->id) }}" method="POST" class="d-inline form-delete">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="btn btn-danger btn-sm">
+        <i class="fas fa-trash"></i> Hapus
+    </button>
+</form>
                                         @endif
                                     </div>
                                 </td>

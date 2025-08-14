@@ -44,7 +44,12 @@
             </h5>
         </div>
         <div class="card-body">
-            <form action="{{ route('penilaian.store') }}" method="POST">
+            @if(auth()->user()->role === 'guru')
+    <form action="{{ route('guru.penilaian.store') }}" method="POST">
+@else
+    <form action="{{ route('penilaian.store') }}" method="POST">
+@endif
+
                 @csrf
 
                 <div class="form-group mb-3">

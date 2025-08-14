@@ -47,12 +47,14 @@
                                     <a href="{{ route('siswa.edit', $item->id) }}" class="btn btn-warning btn-sm mr-2 mb-1">
                                         <i class="fas fa-edit"></i> Edit
                                     </a>
-                                    <form action="{{ route('siswa.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus data ini?')">
-                                        @csrf @method('DELETE')
-                                        <button class="btn btn-danger btn-sm mb-1">
-                                            <i class="fas fa-trash"></i> Hapus
-                                        </button>
-                                    </form>
+                                    <form action="{{ route('siswa.destroy', $item->id) }}" method="POST" class="d-inline form-delete">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="btn btn-danger btn-sm">
+        <i class="fas fa-trash"></i> Hapus
+    </button>
+</form>
+
                                 </div>
                             </td>
                             @endif

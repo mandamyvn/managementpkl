@@ -70,6 +70,10 @@ class PenilaianController extends Controller
 
         Penilaian::create($request->all());
 
+        if (auth()->user()->role === User::ROLE_GURU) {
+        return redirect()->route('guru.penilaian.index')->with('success', 'Penilaian berhasil ditambahkan.');
+    }
+
         return redirect()->route('penilaian.index')->with('success', 'Penilaian berhasil ditambahkan.');
         
     }
@@ -91,6 +95,10 @@ class PenilaianController extends Controller
         ]);
 
         $penilaian->update($request->all());
+
+        if (auth()->user()->role === User::ROLE_GURU) {
+        return redirect()->route('guru.penilaian.index')->with('success', 'Penilaian berhasil diperbarui.');
+    }
 
         return redirect()->route('penilaian.index')->with('success', 'Penilaian berhasil diperbarui.');
     }
