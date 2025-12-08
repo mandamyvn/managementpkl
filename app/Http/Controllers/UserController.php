@@ -27,6 +27,7 @@ class UserController extends Controller
         'email'    => 'required|email|unique:users,email',
         'password' => 'required|min:6|confirmed',
         'role'     => 'required|in:admin,guru,siswa',
+        'status'   => 'nullable|in:active,inactive', // ✅ default active
     ]);
 
     // 1. Buat user
@@ -35,16 +36,9 @@ class UserController extends Controller
         'email'    => $request->email,
         'password' => Hash::make($request->password),
         'role'     => $request->role,
+         'status'   => $request->status ?? 'active',
     ]);
 
-    // 2. Jika role-nya siswa, buat entri di tabel `siswas`
-    if ($user->role === 'siswa') {
-        Siswa::create([
-            'user_id' => $user->id,
-            'sekolah' => 'SMKN Default',  // ← bisa ganti nanti dari form
-            'jurusan' => 'Belum Diatur',  // ← bisa ganti nanti dari form
-        ]);
-    }
 
     return redirect()->route('users.index')->with('success', 'User berhasil ditambahkan.');
 }
@@ -61,12 +55,14 @@ class UserController extends Controller
             'name'  => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'role'  => 'required|in:admin,guru,siswa',
+            'status' => 'required|in:active,inactive',
         ]);
 
         $user->update([
             'name'  => $request->name,
             'email' => $request->email,
             'role'  => $request->role,
+            'status'=> $request->status,
         ]);
 
         return redirect()->route('users.index')->with('success', 'User berhasil diperbarui.');
@@ -77,4 +73,11 @@ class UserController extends Controller
         $user->delete();
         return redirect()->route('users.index')->with('success', 'User berhasil dihapus.');
     }
+
+    public function show($id)
+{
+    $user = User::findOrFail($id);
+    return view('users.show', compact('user'));
+}
+
 }

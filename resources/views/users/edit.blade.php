@@ -8,27 +8,25 @@
         background-color: #e0f8f5;
         border: 1px solid #b3e0d9;
     }
-
     .card-custom .card-header {
-        background-color: #2dc1ac;
-        color: white;
+        background-color: #e0f8f5;
+        color: dark;
     }
-
     .form-control:focus {
         border-color: #2dc1ac;
         box-shadow: 0 0 0 0.1rem rgba(45, 193, 172, 0.25);
     }
-
     .btn-primary {
-        background-color: #2dc1ac;
-        border-color: #2dc1ac;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
+        font-weight: 600;
     }
-
     .btn-primary:hover {
-        background-color: #26a493;
-        border-color: #26a493;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
     }
-
     label {
         font-weight: 600;
     }
@@ -82,7 +80,7 @@
                 </div>
 
                 <!-- Role -->
-                <div class="form-group mb-4">
+                <div class="form-group mb-3">
                     <label for="role">Peran (Role)</label>
                     <select name="role" id="role" class="form-control @error('role') is-invalid @enderror">
                         <option value="">-- Pilih Role --</option>
@@ -95,6 +93,19 @@
                     @enderror
                 </div>
 
+                <!-- Status -->
+                <div class="form-group mb-4">
+                    <label for="status">Status</label>
+                    <select name="status" id="status" class="form-control @error('status') is-invalid @enderror">
+                        <option value="active" {{ old('status', $user->status) == 'active' ? 'selected' : '' }}>Aktif</option>
+                        <option value="inactive" {{ old('status', $user->status) == 'inactive' ? 'selected' : '' }}>Nonaktif</option>
+                    </select>
+                    @error('status')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <!-- Tombol -->
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save me-1"></i> Update
                 </button>

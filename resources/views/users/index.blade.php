@@ -25,7 +25,7 @@
     {{-- Header & Tombol Tambah --}}
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h3 class="m-0">Manajemen User</h3>
-        <a href="{{ route('users.create') }}" class="btn btn-primary">
+        <a href="{{ route('users.create') }}" class="btn " style="background-color: #e0f8f5; color: dark;">
             <i class="fas fa-user-plus"></i> Tambah User
         </a>
     </div>
@@ -50,6 +50,7 @@
                         <th>Nama</th>
                         <th>Email</th>
                         <th>Role</th>
+                        <th>Status</th> {{-- ✅ Tambahan --}}
                         <th style="width: 20%">Aksi</th>
                     </tr>
                 </thead>
@@ -60,16 +61,27 @@
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
                             <td>{{ ucfirst($user->role) }}</td>
+                            <td>
+                @if($user->status === 'active')
+                    <span class="badge bg-success">Aktif</span>
+                @else
+                    <span class="badge bg-danger">Nonaktif</span>
+                @endif
+            </td>
                             <td class="text-center">
                                 <div class="d-flex flex-wrap justify-content-center align-items-center">
+                                     {{-- Tombol View --}}
+        <a href="{{ route('users.show', $user->id) }}" class="btn btn-info btn-sm mr-2 mb-1">
+            <i class="fas fa-eye"></i>
+        </a>
                                     <a href="{{ route('users.edit', $user->id) }}" class="btn btn-warning btn-sm mr-2 mb-1">
-                                        <i class="fas fa-edit"></i> Edit
+                                        <i class="fas fa-edit"></i> 
                                     </a>
                                     <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="d-inline form-delete">
     @csrf
     @method('DELETE')
     <button type="submit" class="btn btn-danger btn-sm">
-        <i class="fas fa-trash"></i> Hapus
+        <i class="fas fa-trash"></i>
     </button>
 </form>
 

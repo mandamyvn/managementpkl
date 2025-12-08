@@ -8,14 +8,21 @@
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h3 class="m-0">Penilaian Siswa</h3>
        @if(auth()->user()->role === 'guru')
-    <a href="{{ route('guru.penilaian.create') }}" class="btn btn-primary">
+    <a href="{{ route('guru.penilaian.create') }}" class="btn" style="background-color: #e0f8f5; color: dark;">
         <i class="fas fa-plus"></i> Tambah Penilaian
     </a>
 @elseif(auth()->user()->role === 'admin')
-    <a href="{{ route('penilaian.create') }}" class="btn btn-primary">
+    <a href="{{ route('penilaian.create') }}" class="btn" style="background-color: #e0f8f5; color: dark;">
         <i class="fas fa-plus"></i> Tambah Penilaian
     </a>
+
+     @elseif(auth()->user()->role === 'siswa')
+   <a href="{{ route('siswa.penilaian.pdf') }}" target="_blank" class="btn btn-success">
+    <i class="fas fa-file-pdf"></i> Unduh Penilaian
+</a>
 @endif
+
+
 
     </div>
 
@@ -39,9 +46,8 @@
                         <th>Pembimbing</th>
                         <th>Nilai</th>
                         <th>Catatan</th>
-                        @if(auth()->user()->role !== 'siswa')
-                            <th style="width: 20%">Aksi</th>
-                        @endif
+                      <th style="width: 20%">Aksi</th>
+
                     </tr>
                 </thead>
                 <tbody>
@@ -50,40 +56,57 @@
                             <td>{{ $loop->iteration }}</td>
 
                             @if(auth()->user()->role !== 'siswa')
-                                <td>{{ $item->siswa->user->name ?? '-' }}</td>
+                                <td>{{ $item->siswa->nama_lengkap ?? '-' }}</td>
                             @endif
 
                             <td>{{ $item->pembimbing ?? '-' }}</td>
                             <td>{{ $item->nilai ?? '-' }}</td>
                             <td>{{ $item->catatan ?? '-' }}</td>
 
-                            @if(auth()->user()->role !== 'siswa')
-                                <td class="text-center">
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-1">
-                                        {{-- Edit --}}
-                                        @if(auth()->user()->role === 'guru')
-                                            <a href="{{ route('guru.penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm">
-                                                <i class="fas fa-edit"></i> Edit
-                                            </a>
-                                        @elseif(auth()->user()->role === 'admin')
-                                            <a href="{{ route('penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm">
-                                                <i class="fas fa-edit"></i> Edit
-                                            </a>
-                                        @endif
+                           
+<td class="text-center">
+    {{-- View untuk semua role --}}
+    @if(auth()->user()->role === 'admin')
+        <a href="{{ route('penilaian.show', $item->id) }}" class="btn btn-info btn-sm me-2">
+            <i class="fas fa-eye"></i>
+        </a>
+    @elseif(auth()->user()->role === 'guru')
+        <a href="{{ route('guru.penilaian.show', $item->id) }}" class="btn btn-info btn-sm me-2">
+            <i class="fas fa-eye"></i>
+        </a>
+    @elseif(auth()->user()->role === 'siswa')
+        <a href="{{ route('siswa.penilaian.show', $item->id) }}" class="btn btn-info btn-sm me-2">
+            <i class="fas fa-eye"></i>
+        </a>
+    @endif
 
-                                        {{-- Hapus hanya untuk admin --}}
-                                        @if(auth()->user()->role === 'admin')
-                                            <form action="{{ route('penilaian.destroy', $item->id) }}" method="POST" class="d-inline form-delete">
-    @csrf
-    @method('DELETE')
-    <button type="submit" class="btn btn-danger btn-sm">
-        <i class="fas fa-trash"></i> Hapus
-    </button>
-</form>
-                                        @endif
-                                    </div>
-                                </td>
-                            @endif
+    {{-- Edit hanya untuk guru & admin --}}
+    @if(auth()->user()->role === 'guru')
+        <a href="{{ route('guru.penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm me-2">
+            <i class="fas fa-edit"></i> 
+        </a>
+    @elseif(auth()->user()->role === 'admin')
+        <a href="{{ route('penilaian.edit', $item->id) }}" class="btn btn-warning btn-sm me-2">
+            <i class="fas fa-edit"></i> 
+        </a>
+    @endif
+
+    {{-- Hapus hanya untuk admin --}}
+    @if(auth()->user()->role === 'admin')
+        <form action="{{ route('penilaian.destroy', $item->id) }}" method="POST" class="d-inline">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger btn-sm">
+                <i class="fas fa-trash"></i> 
+            </button>
+        </form>
+    @endif
+</td>
+
+
+
+
+                        
                         </tr>
                     @empty
                         <tr>

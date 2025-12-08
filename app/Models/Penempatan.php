@@ -14,6 +14,7 @@ class Penempatan extends Model
     protected $fillable = [
         'siswa_id',
         'tempat_pkl_id',
+        'guru_id',
         'tgl_mulai',
         'tgl_selesai',
     ];
@@ -27,4 +28,10 @@ class Penempatan extends Model
     {
         return $this->belongsTo(TempatPkl::class, 'tempat_pkl_id');
     }
+
+public function guru()
+{
+    return $this->belongsTo(User::class, 'guru_id');
+}
+
 }

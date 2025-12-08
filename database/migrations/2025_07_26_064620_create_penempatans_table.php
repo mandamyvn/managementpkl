@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('siswa_id')->constrained('siswas')->onDelete('cascade');
         $table->foreignId('tempat_pkl_id')->constrained('tempat_pkls')->onDelete('cascade');
+        $table->foreignId('guru_id')->constrained('users')->onDelete('cascade');
         $table->date('tgl_mulai');
         $table->date('tgl_selesai');
             $table->timestamps();

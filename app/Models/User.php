@@ -26,6 +26,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+         'status', // ✅ Tambahan
     ];
 
     /**
@@ -54,8 +55,12 @@ class User extends Authenticatable
     /**
      * Relasi: Jika user adalah siswa, maka punya data siswa.
      */
-    public function siswa()
-    {
-        return $this->hasOne(Siswa::class);
-    }
+
+    // di App\Models\User.php
+public function siswa()
+{
+    return $this->hasOne(Siswa::class);
+}
+
+   
 }

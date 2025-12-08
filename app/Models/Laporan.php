@@ -13,6 +13,14 @@ class Laporan extends Model
 
     protected $fillable = [
         'siswa_id',
+          'tanggal_laporan',
+        'tempat_pkl',
+        'nama_instruktur',
+        'nama_guru_pembimbing',
+        'nama_proyek',
+        'perencanaan',
+        'pelaksanaan',
+        'hasil',
         'minggu_ke',
         'catatan',
     ];

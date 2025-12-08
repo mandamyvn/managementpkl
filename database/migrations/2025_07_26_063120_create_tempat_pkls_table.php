@@ -13,9 +13,12 @@ return new class extends Migration
 {
     Schema::create('tempat_pkls', function (Blueprint $table) {
         $table->id();
-        $table->string('nama');
+        $table->string('nama'); // Nama Tempat PKL
         $table->string('alamat');
-        $table->string('pembimbing');
+        $table->string('pembimbing'); // pembimbing sekolah
+        $table->string('nama_pemimpin_dudika')->nullable();
+        $table->string('nama_pembimbing_industri')->nullable();
+        $table->string('telepon')->nullable();
         $table->timestamps();
     });
 }

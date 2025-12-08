@@ -14,5 +14,8 @@ class TempatPkl extends Model
         'nama',
         'alamat',
         'pembimbing',
+         'nama_pemimpin_dudika',
+    'nama_pembimbing_industri',
+    'telepon',
     ];
 }

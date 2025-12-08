@@ -9,7 +9,7 @@
         <h3 class="m-0">Data Tempat PKL</h3>
 
         @if(Auth::user()->role === 'admin')
-        <a href="{{ route('tempat-pkl.create') }}" class="btn btn-primary">
+        <a href="{{ route('tempat-pkl.create') }}" class="btn" style="background-color: #e0f8f5; color: dark;">
             <i class="fas fa-plus"></i> Tambah Tempat
         </a>
         @endif
@@ -29,10 +29,11 @@
                         <th style="width: 5%">#</th>
                         <th>Tempat PKL</th>
                         <th>Alamat</th>
-                        <th>Pembimbing</th>
-                        @if(Auth::user()->role === 'admin')
-                            <th style="width: 20%">Aksi</th>
-                        @endif
+                        <th>Pembimbing Sekolah</th>
+                        <th>Pemimpin Dudika</th>
+                        <th>Pembimbing Industri</th>
+                        <th>Telepon</th>
+                        <th style="width: 20%">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,23 +43,47 @@
                             <td>{{ $item->nama }}</td>
                             <td>{{ $item->alamat }}</td>
                             <td>{{ $item->pembimbing }}</td>
-                            @if(Auth::user()->role === 'admin')
-                            <td class="text-center">
-                                <div class="d-flex flex-wrap justify-content-center align-items-center">
-                                    <a href="{{ route('tempat-pkl.edit', $item->id) }}" class="btn btn-warning btn-sm mr-2 mb-1">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                   <form action="{{ route('tempat-pkl.destroy', $item->id) }}" method="POST" class="d-inline form-delete">
-    @csrf
-    @method('DELETE')
-    <button type="submit" class="btn btn-danger btn-sm">
-        <i class="fas fa-trash"></i> Hapus
-    </button>
-</form>
+                            <td>{{ $item->nama_pemimpin_dudika }}</td>
+                            <td>{{ $item->nama_pembimbing_industri }}</td>
+                            <td>{{ $item->telepon }}</td>
+                          <td class="text-center">
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-1">
+        {{-- Tombol Lihat (semua role bisa) --}}
+        @if(Auth::user()->role === 'admin')
+            <a href="{{ route('tempat-pkl.show', $item->id) }}" class="btn btn-info btn-sm mr-2 mb-1">
+                <i class="fas fa-eye"></i>
+            </a>
+        @elseif(Auth::user()->role === 'guru')
+            <a href="{{ route('guru.tempat-pkl.show', $item->id) }}" class="btn btn-info btn-sm mr-2 mb-1">
+                <i class="fas fa-eye"></i>
+            </a>
+        @elseif(Auth::user()->role === 'siswa')
+            <a href="{{ route('siswa.tempat-pkl.show', $item->id) }}" class="btn btn-info btn-sm mr-2 mb-1">
+                <i class="fas fa-eye"></i>
+            </a>
+        @endif
 
-                                </div>
-                            </td>
-                            @endif
+        @if(Auth::user()->role === 'admin')
+            {{-- Tombol Edit --}}
+            <a href="{{ route('tempat-pkl.edit', $item->id) }}" class="btn btn-warning btn-sm mr-2 mb-1">
+                <i class="fas fa-edit"></i>
+            </a>
+
+            {{-- Tombol Hapus --}}
+            <form action="{{ route('tempat-pkl.destroy', $item->id) }}" 
+                  method="POST" 
+                  class="d-inline form-delete"
+                  onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </form>
+        @endif
+    </div>
+</td>
+
                         </tr>
                     @endforeach
                 </tbody>

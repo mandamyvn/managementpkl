@@ -10,8 +10,8 @@
     }
 
     .card-custom .card-header {
-        background-color: #2dc1ac;
-        color: white;
+        background-color: #e0f8f5;
+        color: dark;
     }
 
     .form-control:focus {
@@ -20,13 +20,16 @@
     }
 
     .btn-primary {
-        background-color: #2dc1ac;
-        border-color: #2dc1ac;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
+        font-weight: 600;
     }
 
     .btn-primary:hover {
-        background-color: #26a493;
-        border-color: #26a493;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
     }
 
     label {
@@ -49,17 +52,17 @@
                 : route('penempatan.update', $penempatan->id) }}" method="POST">
                 @csrf
                 @method('PUT')
+<div class="form-group mb-3">
+    <label for="siswa_id">Nama Siswa</label>
+    <select name="siswa_id" class="form-control" required>
+        @foreach($siswa as $s)
+            <option value="{{ $s->id }}" {{ $penempatan->siswa_id == $s->id ? 'selected' : '' }}>
+                {{ $s->nama_lengkap }}
+            </option>
+        @endforeach
+    </select>
+</div>
 
-                <div class="form-group mb-3">
-                    <label for="siswa_id">Nama Siswa</label>
-                    <select name="siswa_id" class="form-control" required>
-                        @foreach($siswa as $s)
-                            <option value="{{ $s->id }}" {{ $penempatan->siswa_id == $s->id ? 'selected' : '' }}>
-                                {{ $s->user?->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
 
                 <div class="form-group mb-3">
                     <label for="tempat_pkl_id">Tempat PKL</label>
@@ -71,6 +74,18 @@
                         @endforeach
                     </select>
                 </div>
+
+                <div class="form-group mb-3">
+    <label for="guru_id">Guru Pembimbing</label>
+    <select name="guru_id" id="guru_id" class="form-control" required>
+        @foreach($guru as $g)
+            <option value="{{ $g->id }}" {{ $penempatan->guru_id == $g->id ? 'selected' : '' }}>
+                {{ $g->name }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
 
                 <div class="form-group mb-3">
                     <label for="tgl_mulai">Tanggal Mulai</label>

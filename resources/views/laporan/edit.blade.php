@@ -10,8 +10,8 @@
     }
 
     .card-custom .card-header {
-        background-color: #2dc1ac;
-        color: white;
+        background-color: #e0f8f5;
+        color: dark;
     }
 
     .form-control:focus {
@@ -20,13 +20,16 @@
     }
 
     .btn-primary {
-        background-color: #2dc1ac;
-        border-color: #2dc1ac;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
+        font-weight: 600;
     }
 
     .btn-primary:hover {
-        background-color: #26a493;
-        border-color: #26a493;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
     }
 
     label {
@@ -53,7 +56,7 @@
                     <input type="hidden" name="siswa_id" value="{{ $laporan->siswa_id }}">
                     <div class="form-group mb-3">
                         <label>Nama Siswa</label>
-                        <input type="text" class="form-control" value="{{ $laporan->siswa->user->name }}" readonly>
+                        <input type="text" class="form-control" value="{{ $laporan->siswa->nama_lengkap }}" readonly>
                     </div>
                 @else
                     <div class="form-group mb-3">
@@ -61,25 +64,79 @@
                         <select name="siswa_id" class="form-control" required>
                             @foreach($siswa as $s)
                                 <option value="{{ $s->id }}" {{ $laporan->siswa_id == $s->id ? 'selected' : '' }}>
-                                    {{ $s->user?->name }}
+                                    {{ $s->nama_lengkap }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
                 @endif
 
-                {{-- Input Minggu --}}
+                {{-- Tanggal Laporan --}}
+                <div class="form-group mb-3">
+                    <label for="tanggal_laporan">Tanggal Laporan</label>
+                    <input type="date" name="tanggal_laporan" class="form-control" 
+                           value="{{ $laporan->tanggal_laporan }}" required>
+                </div>
+
+                {{-- Tempat PKL --}}
+                <div class="form-group mb-3">
+                    <label for="tempat_pkl">Tempat PKL</label>
+                    <input type="text" name="tempat_pkl" class="form-control" 
+                           value="{{ $laporan->tempat_pkl }}" required>
+                </div>
+
+                {{-- Nama Instruktur --}}
+                <div class="form-group mb-3">
+                    <label for="nama_instruktur">Nama Instruktur</label>
+                    <input type="text" name="nama_instruktur" class="form-control" 
+                           value="{{ $laporan->nama_instruktur }}" required>
+                </div>
+
+                {{-- Nama Guru Pembimbing --}}
+                <div class="form-group mb-3">
+                    <label for="nama_guru_pembimbing">Nama Guru Pembimbing</label>
+                    <input type="text" name="nama_guru_pembimbing" class="form-control" 
+                           value="{{ $laporan->nama_guru_pembimbing }}" required>
+                </div>
+
+                {{-- Nama Proyek --}}
+                <div class="form-group mb-3">
+                    <label for="nama_proyek">Nama Proyek</label>
+                    <input type="text" name="nama_proyek" class="form-control" 
+                           value="{{ $laporan->nama_proyek }}" required>
+                </div>
+
+                {{-- Perencanaan --}}
+                <div class="form-group mb-3">
+                    <label for="perencanaan">Perencanaan</label>
+                    <textarea name="perencanaan" class="form-control" rows="3" required>{{ $laporan->perencanaan }}</textarea>
+                </div>
+
+                {{-- Pelaksanaan --}}
+                <div class="form-group mb-3">
+                    <label for="pelaksanaan">Pelaksanaan</label>
+                    <textarea name="pelaksanaan" class="form-control" rows="3" required>{{ $laporan->pelaksanaan }}</textarea>
+                </div>
+
+                {{-- Hasil --}}
+                <div class="form-group mb-3">
+                    <label for="hasil">Hasil</label>
+                    <textarea name="hasil" class="form-control" rows="3" required>{{ $laporan->hasil }}</textarea>
+                </div>
+
+                {{-- Minggu ke --}}
                 <div class="form-group mb-3">
                     <label for="minggu_ke">Minggu ke-</label>
                     <input type="number" name="minggu_ke" class="form-control" min="1" value="{{ $laporan->minggu_ke }}" required>
                 </div>
 
-                {{-- Input Catatan --}}
+                {{-- Catatan --}}
                 <div class="form-group mb-4">
                     <label for="catatan">Catatan</label>
                     <textarea name="catatan" class="form-control" rows="4" required>{{ $laporan->catatan }}</textarea>
                 </div>
 
+                {{-- Tombol --}}
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save me-1"></i> Update
                 </button>

@@ -31,29 +31,25 @@
    /* Buat ukuran sidebar besar default */
 @media (min-width: 992px) {
     .main-sidebar {
-        width: 300px;
+        width: 250px;
     }
 
-    .main-sidebar .brand-link {
-        height: auto;
-        padding: 1rem 1rem;
-        font-size: 1.2rem;
-    }
+.nav-sidebar .nav-link.active {
+    background-color: #a3e4d7 !important; /* mint lebih gelap */
+    color: #333 !important;
+}
 
-    .main-sidebar .user-panel .info a {
-        font-size: 1.05rem;
-    }
+.nav-sidebar .nav-link:hover {
+    background-color: #e0f8f5 !important; /* mint lebih muda */
+    color: #000 !important;
+}
 
-    .main-sidebar .nav-link {
-        font-size: 1.05rem;
-        padding-top: 0.6rem;
-        padding-bottom: 0.6rem;
-    }
+
 
     .content-wrapper,
     .main-footer,
     .main-header {
-        margin-left: 300px;
+        margin-left: 250px;
         transition: margin-left 0.3s ease-in-out;
     }
 
@@ -72,7 +68,7 @@
 
 <style>
     .navbar-mint {
-        background-color: #a3e4d7 !important;
+        background-color: #eff9f7ff !important;
     }
     .navbar-mint .nav-link,
     .navbar-mint .navbar-brand,
@@ -87,7 +83,7 @@
 
 <style>
     .card-light-mint {
-        background-color: #e0f8f5;
+        background-color: #f2f7f7ff;
         color: #333;
     }
 
@@ -106,7 +102,7 @@
     }
 
     .custom-mint-navbar {
-      background-color: #e0f8f5;
+      background-color: #ffffffff;
         box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
 
@@ -127,11 +123,35 @@
 <!--footer -->
 <style>
     .custom-footer {
-        background-color: #e0f8f5 !important;
+        background-color: #f3f8f7ff !important;
         font-size: 1rem; /* lebih besar dari text-sm */
         border-top: 1px solid #c0e6de;
     }
 </style>
+
+<style>
+  /* Putihkan background dashboard */
+  .content-wrapper,
+  .content,
+  .main-footer,
+  .main-header {
+      background-color: #ffffff !important;
+  }
+
+  /* Hilangkan garis abu-abu default di header */
+  .content-header {
+      background-color: #ffffff !important;
+      border-bottom: 1px solid #e0e0e0;
+  }
+
+  /* Supaya card lebih stand out di background putih */
+  .card {
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      background-color: #ffffff;
+  }
+</style>
+
 
 <!-- SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -166,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 </head>
-<body class="hold-transition sidebar-mini layout-fixed sidebar-collapse">
+<body class="hold-transition sidebar-mini layout-fixed">
 
 <div class="wrapper">
 

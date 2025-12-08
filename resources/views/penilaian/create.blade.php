@@ -10,8 +10,8 @@
     }
 
     .card-custom .card-header {
-        background-color: #2dc1ac;
-        color: white;
+        background-color: #e0f8f5;
+        color: dark;
     }
 
     .form-control:focus {
@@ -20,13 +20,16 @@
     }
 
     .btn-primary {
-        background-color: #2dc1ac;
-        border-color: #2dc1ac;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
+        font-weight: 600;
     }
 
     .btn-primary:hover {
-        background-color: #26a493;
-        border-color: #26a493;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
     }
 
     label {
@@ -57,7 +60,7 @@
                     <select name="siswa_id" class="form-control" required>
                         <option value="" disabled selected>-- Pilih Siswa --</option>
                         @foreach($siswa as $s)
-                            <option value="{{ $s->id }}">{{ $s->user?->name }}</option>
+<option value="{{ $s->id }}">{{ $s->nama_lengkap }}</option>
                         @endforeach
                     </select>
                 </div>

@@ -10,8 +10,8 @@
     }
 
     .card-custom .card-header {
-        background-color: #2dc1ac;
-        color: white;
+        background-color: #e0f8f5;
+        color: dark;
     }
 
     .form-control:focus {
@@ -20,13 +20,16 @@
     }
 
     .btn-primary {
-        background-color: #2dc1ac;
-        border-color: #2dc1ac;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
+        font-weight: 600;
     }
 
     .btn-primary:hover {
-        background-color: #26a493;
-        border-color: #26a493;
+        background-color: #b3e0d9;
+        border-color: #b3e0d9;
+        color: black;
     }
 
     label {
@@ -61,6 +64,22 @@
                     <label for="pembimbing" class="form-label">Pembimbing</label>
                     <input type="text" name="pembimbing" class="form-control" required placeholder="Masukkan nama pembimbing">
                 </div>
+
+                <div class="form-group mb-3">
+    <label for="nama_pemimpin_dudika">Nama Pemimpin Dudika</label>
+    <input type="text" name="nama_pemimpin_dudika" class="form-control" placeholder="Masukkan nama pemimpin dudika">
+</div>
+
+<div class="form-group mb-3">
+    <label for="nama_pembimbing_industri">Nama Pembimbing Industri</label>
+    <input type="text" name="nama_pembimbing_industri" class="form-control" placeholder="Masukkan nama pembimbing industri">
+</div>
+
+<div class="form-group mb-3">
+    <label for="telepon">No Telepon</label>
+    <input type="text" name="telepon" class="form-control" placeholder="Masukkan no telepon">
+</div>
+
 
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save me-1"></i> Simpan

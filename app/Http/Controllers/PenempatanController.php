@@ -6,6 +6,7 @@ use App\Models\Siswa;
 use App\Models\TempatPkl;
 use App\Models\Penempatan;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
 
 class PenempatanController extends Controller
@@ -14,27 +15,24 @@ class PenempatanController extends Controller
     {
           $user = Auth::user();
 
-        $query = Penempatan::with(['siswa.user', 'tempat_pkl']);
+       $query = Penempatan::with(['siswa', 'tempat_pkl']);
 
-        if ($request->has('search') && $request->search != '') {
-            $search = $request->search;
-            $query->whereHas('siswa.user', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%");
-            })->orWhereHas('tempat_pkl', function ($q) use ($search) {
-                $q->where('nama', 'like', "%{$search}%");
-            });
-        }
+if ($request->has('search') && $request->search != '') {
+    $search = $request->search;
+    $query->whereHas('siswa', function ($q) use ($search) {
+        $q->where('nama_lengkap', 'like', "%{$search}%");
+    })->orWhereHas('tempat_pkl', function ($q) use ($search) {
+        $q->where('nama', 'like', "%{$search}%");
+    });
+}
 
-        
+// Filtering role siswa
+if ($user->role === 'siswa') {
+    $query->whereHas('siswa', function ($q) use ($user) {
+        $q->where('nama_lengkap', $user->name);
+    });
+}
 
-    // Role-based filtering
-    if ($user->role === 'siswa') {
-        // Ambil penempatan siswa yang login
-        $query->whereHas('siswa', function ($q) use ($user) {
-            $q->where('user_id', $user->id);
-        });
-    
-    }
         $penempatan = $query->get();
         return view('penempatan.index', compact('penempatan'));
     }
@@ -44,9 +42,10 @@ class PenempatanController extends Controller
         // Hanya ADMIN
         $this->authorizeAdmin();
 
-        $siswa = Siswa::with('user')->get();
+       $siswa = Siswa::all(); 
         $tempat_pkl = TempatPkl::all();
-        return view('penempatan.create', compact('siswa', 'tempat_pkl'));
+        $guru = \App\Models\User::where('role', 'guru')->get();
+        return view('penempatan.create', compact('siswa', 'tempat_pkl', 'guru'));
     }
 
     public function store(Request $request)
@@ -58,6 +57,7 @@ class PenempatanController extends Controller
             'tempat_pkl_id' => 'required|exists:tempat_pkls,id',
             'tgl_mulai' => 'required|date',
             'tgl_selesai' => 'required|date|after_or_equal:tgl_mulai',
+             'guru_id' => 'required|exists:users,id',
         ]);
 
         Penempatan::create($request->all());
@@ -67,9 +67,10 @@ class PenempatanController extends Controller
     public function edit($id)
     {
         $penempatan = Penempatan::findOrFail($id);
-        $siswa = Siswa::with('user')->get();
+       $siswa = Siswa::all(); 
         $tempat_pkl = TempatPkl::all();
-        return view('penempatan.edit', compact('penempatan', 'siswa', 'tempat_pkl'));
+        $guru = \App\Models\User::where('role', 'guru')->get();
+        return view('penempatan.edit', compact('penempatan', 'siswa', 'tempat_pkl', 'guru'));
     }
 
     public function update(Request $request, $id)
@@ -108,5 +109,18 @@ class PenempatanController extends Controller
     }
 }
 
+public function show($id)
+{
+    $penempatan = Penempatan::with(['siswa', 'tempat_pkl', 'guru'])->findOrFail($id);
+    return view('penempatan.show', compact('penempatan'));
+}
+
+public function exportPdf()
+{
+    $penempatan = Penempatan::with(['siswa', 'tempat_pkl', 'guru'])->get();
+
+    $pdf = Pdf::loadView('penempatan.pdf', compact('penempatan'));
+    return $pdf->download('data-penempatan.pdf');
+}
 
 }
